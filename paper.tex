@@ -1,0 +1,455 @@
+% The bound 1/e for pairs of equal average height persists for height differences up to 0.495. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The bound 1/e for pairs of equal average height in a partial order persists for height differences up to 0.495}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{9.3in}
+\calclayout
+\raggedbottom
+\emergencystretch=1em
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{question}[theorem]{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\Pro}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Pairs of nearly equal average height]{The bound $1/e$ for pairs of equal average height in a partial order persists for height
+differences up to $0.495$}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{06A07, 05A20, 60C05}
+\keywords{linear extension, average height, balanced pair, partial order, Kahn-Saks inequality}
+
+\begin{document}
+
+\begin{abstract}
+Let $x$ and $y$ be incomparable elements of a finite partial order such that the average position of $y$ in a random linear
+extension is at most $h$ larger than that of $x$. How small can the probability be that $y$ comes before $x$? Brightwell
+asked in 1999 for the best lower bound $G(h)$. For $h=0$ a theorem of Gr\"unbaum and Hammer on hyperplanes through the
+centroid of a convex body gives $1/e$, as Kahn and Linial observed, and by an example of Aires and Kahn this is best
+possible. We prove that $G(h)=1/e$ for $0\le h\le0.495$ and $G(h)<1/e$ for $h>1/2$. So nothing is lost if the average heights
+differ by almost one half. For the lower bound we evaluate, by hand and at the probability $1/e$, estimates for the height
+difference that go back to Kahn and Saks, in a form due to Henriksson. For the upper bounds two disjoint chains are enough,
+which also gives a short proof for $h=0$. We do not know where in the interval from $0.495$ to $1/2$ the function begins to fall.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+
+Let $P$ be a finite partial order with $n$ elements. Choose one of its linear extensions uniformly at random, and let
+$f(x)\in\{1,\dots,n\}$ be the position of the element $x$ in it. The \emph{average height} of $x$ is $h(x)=\EE f(x)$. For
+incomparable $x$ and $y$ let $p(y,x)=\Pro(f(y)<f(x))$ be the probability that $y$ comes before $x$. If $y$ has the larger average
+height, then one expects that $y$ usually comes later. But how unlikely can the other order be if the two heights are almost
+equal? For real $h\ge0$ let
+\begin{equation}\label{eq:G}
+  G(h)=\inf\{\,p(y,x):\ P\text{ finite},\ x,y\in P\text{ incomparable},\ h(y)-h(x)\le h\,\}.
+\end{equation}
+This function does not increase. Brightwell introduced it in Section 4.2 of the survey \cite{Br99}. (The definition printed
+there on page 44 has a supremum and the condition $h(y)-h(x)\ge h$, but the values that follow it, such as $G(1)=3/11$, show
+that \eqref{eq:G} is meant.)
+
+\subsection{What was known}
+
+Kahn and Saks \cite{KS} proved that $p(y,x)\ge3/11$ if $0\le h(y)-h(x)\le1$, and this is best possible, so $G(1)=3/11$.
+Brightwell \cite[Section 4.2]{Br99} showed more generally that $G(h)=(5-2h)/11$ for $\frac23\le h\le\frac75$. For $h<\frac23$ he
+remarked that the method of Kahn and Saks still leads to an optimal sequence of probabilities, but not whether this sequence
+comes from partial orders.
+
+For $h=0$ there is a geometric argument. The average height of $x$ is $n+1$ times the mean of the coordinate of $x$ on the
+order polytope of $P$. If $h(x)=h(y)$, then the hyperplane where the two coordinates agree contains the centroid of the
+polytope, and by a theorem of Gr\"unbaum \cite{Gr} and Hammer both sides have at least $1/e$ of the volume. This was observed
+by Kahn and Linial \cite{KL}, and it gives $G(0)\ge1/e$. From the other side Brightwell had $G(0)\le3/e^2=0.406\dots$ and expected
+that this can be improved. An example of Aires and Kahn \cite[Example 11.2]{AK} from 2025 shows that $G(0)=1/e$, although they do
+not mention the question.
+
+For heights that differ a little there is a general bound of the same kind. Bertsimas and Vempala \cite[Theorem 3]{BV} proved that for a
+convex body in isotropic position every half space that contains a point at distance $t$ from the centroid contains at least the
+share $1/e-t$ of the volume. This bound becomes smaller than $1/e$ at once when $t$ grows, so it does not give Theorem~\ref{thm:main}(i).
+
+Henriksson \cite[Theorem 5]{He} determined the smallest possible difference $h(y)-h(x)$ under the condition $p(y,x)\le q$ for
+every $q$ with $\frac13\le q\le0.36486$. It is a strictly decreasing continuous function of $q$, given by two formulas, and
+$G$ is its inverse function on the interval from $0.527$ to $\frac23$. The result stops shortly before $q=1/e=0.36787\dots$ So for
+$0<h<0.527$ one could only say that $G(h)$ lies between $0.36486$ and $1/e$, and it was not known whether $G$ leaves the
+value $1/e$ at once.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=8.4cm,y=18cm,every node/.style={font=\footnotesize}]
+\draw[->] (0,0.185)--(1.47,0.185) node[below] {$h$};
+\draw[->] (0,0.185)--(0,0.396) node[left] {$G(h)$};
+\foreach \x/\t in {0/0,0.5/{\frac12},0.66667/{\frac23},1/1,1.4/{\frac75}} \draw (\x,0.187)--(\x,0.183) node[below] {$\t$};
+\foreach \y/\t in {0.2/{\frac15},0.27273/{\frac3{11}},0.33333/{\frac13},0.36788/{\frac1e}} \draw (0.005,\y)--(-0.005,\y) node[left] {$\t$};
+\draw[line width=1.6pt] (0,0.36788)--(0.495,0.36788);
+\draw[densely dashed,line width=0.8pt] (0.5270,0.36486)--(0.5323,0.36400)--(0.5385,0.36300)--(0.5446,0.36200)--(0.5502,0.36110)--(0.5594,0.35900)--(0.5724,0.35600)--(0.5896,0.35200)--(0.6065,0.34800)--(0.6232,0.34400)--(0.6397,0.34000)--(0.6667,0.33333);
+\draw[line width=0.8pt] (0.66667,0.33333)--(1.4,0.2);
+\draw[gray] (0.455,0.3575) rectangle (0.60,0.3715);
+\draw[gray] (0.60,0.3715)--(0.86,0.3955) (0.60,0.3575)--(0.86,0.3055);
+\begin{scope}[shift={(0.86,0.3055)}]
+\draw[gray,fill=white] (0,0) rectangle (0.58,0.09);
+\begin{scope}[x=33.6cm,y=115.714cm,shift={(-0.455,-0.3575)}]
+\clip (0.455,0.3575) rectangle (0.60,0.3715);
+\fill[gray!35] (0.495,0.36486) rectangle (0.5270,0.36788);
+\draw[line width=1.6pt] (0.455,0.36788)--(0.495,0.36788);
+\draw[dotted] (0.5,0.3575)--(0.5,0.3715);
+\draw[densely dashed,line width=0.8pt] (0.5270,0.36486)--(0.5323,0.36400)--(0.5385,0.36300)--(0.5446,0.36200)--(0.5502,0.36110)--(0.5594,0.35900)--(0.5724,0.35600);
+\node[below] at (0.474,0.36780) {$1/e$};
+\node[right] at (0.500,0.3605) {$h=\frac12$};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{The function $G$. Thick line: Theorem~\ref{thm:main}. Dashed: the inverse of Henriksson's function. Thin line:
+Brightwell. In the enlarged part the values between $0.495$ and $0.527$ lie in the gray rectangle, and to the right of $h=\frac12$
+they are smaller than $1/e$.}
+\label{fig:G}
+\end{figure}
+
+\subsection{The result}
+
+\begin{theorem}\label{thm:main}
+Let $G$ be the function in \eqref{eq:G}.
+\begin{enumerate}
+\item[(i)] If $x$ and $y$ are incomparable elements of a finite partial order and $h(y)-h(x)\le0.495$, then $p(y,x)>1/e$.
+\item[(ii)] $G(h)=1/e$ for $0\le h\le0.495$, and the infimum in \eqref{eq:G} is not attained.
+\item[(iii)] $G(h)<1/e$ for every $h>1/2$.
+\end{enumerate}
+In (ii) and (iii) it is enough to consider disjoint unions of two chains.
+\end{theorem}
+
+So the bound $1/e$ for equal average heights remains true, and best possible, while the heights differ by at most $0.495$, and it
+fails as soon as they may differ by more than $\frac12$. A small example for the second part is the partial order on $a,b,c,d,e,x,y$ with
+the relations generated by $a<c$, $a<d$, $b<e$, $c<e$, $b<x$, $c<x$, $d<x$, $d<y$, $e<y$. It has $30$ linear extensions, $y$ comes before
+$x$ in $11$ of them, and $h(y)-h(x)=\frac8{15}$. So $p(y,x)=\frac{11}{30}=0.3666\dots$ is smaller than $1/e=0.3678\dots$
+
+The proof of (i) starts from two families of lower bounds for $h(y)-h(x)$, which depend on $p(y,x)$ and one more parameter $t$ and go
+back to Kahn and Saks. Henriksson minimized them for $p(y,x)\le0.36486$, using concavity between the points where two of the bounds
+cross. There the values at the crossing points tend to infinity with $t$, so only finitely many of them matter. At $p(y,x)=1/e$ they tend
+to $\frac12$, and all of them matter. But they are values of two explicit functions of one variable, and it remains to prove an inequality
+for each of these.
+For (ii) and (iii) we take for $x$ the least element of one chain and for $y$ a suitable element of another one, see Figure~\ref{fig:chains}.
+
+\section{The distance between two elements}
+
+In this section $x$ and $y$ are incomparable elements of a finite partial order $P$. We write $D=f(y)-f(x)$, and $g_i=\Pro(D=i)$ for
+$i\in\mathbb Z$.
+
+\begin{lemma}[Kahn and Saks]\label{lem:KS}
+The probabilities $g_i$ have the following properties.
+\begin{enumerate}
+\item[(a)] $g_1=g_{-1}>0$.
+\item[(b)] $g_2+g_{-2}\le2g_1$.
+\item[(c)] For $i\ge2$ we have $g_i^2\ge g_{i-1}g_{i+1}$ and $g_{-i}^2\ge g_{-i+1}g_{-i-1}$. If $g_i=0$, then $g_{i+1}=0$, and if
+$g_{-i}=0$, then $g_{-i-1}=0$.
+\end{enumerate}
+\end{lemma}
+
+In (a) the numbers agree because neighbors $x$ and $y$ can be exchanged, and they are positive because incomparable elements are
+neighbors in some linear extension. The inequalities in (c) are \cite[Theorem 2.5]{KS}. The other statements come from the same
+paper and are collected in \cite[Lemma 2.1]{BFT}, formulas (2.2) and (2.4). We also need the next inequality. For $k\ge3$ it is due to
+Kahn and Saks as well, see \cite[(2.5)]{BFT}, and a simpler proof was given by Felsner and Trotter \cite{FT}. The case $k=2$ is
+included in Henriksson's paper \cite[Section 9]{He}, whose short proof we repeat.
+
+\begin{lemma}\label{lem:four}
+For $k\ge2$ we have $g_k\le g_{k-1}+g_{k+1}$.
+\end{lemma}
+
+\begin{proof}
+Let $N_k$ be the number of linear extensions with $D=k$. In such a linear extension let $m_1,\dots,m_{k-1}$ be the elements between
+$x$ and $y$, in this order. An \emph{inward step} exchanges $x$ with $m_1$, which is possible if $m_1$ is not above $x$, or it
+exchanges $y$ with $m_{k-1}$, which is possible if $m_{k-1}$ is not below $y$. The result is a linear extension with $D=k-1$.
+
+We claim that on average at least one inward step is possible. Fix the elements before $x$ and after $y$ with their order, and let $M$
+be the set of the elements between $x$ and $y$. The linear extensions with $D=k$ that agree with this choice arise from all linear extensions
+of the partial order on $M$. Let $U$ be the set of the elements of $M$ above $x$, and let $V$ be the set of those below $y$. These sets
+are disjoint, since $x<y$ is false. For a random linear extension $m_1,\dots,m_{k-1}$ of $M$ the probability of $m_i\in U$ does not decrease
+with $i$: if $m_i\in U$ and $m_{i+1}\notin U$, then $m_i$ and $m_{i+1}$ are incomparable, and exchanging them maps this
+event injectively into the event that $m_i\notin U$ and $m_{i+1}\in U$. Hence $\Pro(m_1\in U)\le\Pro(m_{k-1}\in U)\le1-\Pro(m_{k-1}\in V)$,
+and the average number of inward steps is $2-\Pro(m_1\in U)-\Pro(m_{k-1}\in V)\ge1$. So $N_k$ is at most the number of all inward steps from
+linear extensions with $D=k$.
+
+Read backwards, an inward step is an \emph{outward step} from a linear extension with $D=k-1$: it exchanges $x$ with its left neighbor
+or $y$ with its right neighbor. Let $N'$ be the number of linear extensions with $D=k-1$ for which both outward steps are possible. Then the number of
+all outward steps is at most $N_{k-1}+N'$. If both steps are carried out, we get a linear extension with $D=k+1$, from which the original
+one can be recovered. So $N'\le N_{k+1}$ and $N_k\le N_{k-1}+N_{k+1}$.
+\end{proof}
+
+\begin{lemma}\label{lem:bounds}
+Let $p=p(y,x)$, $d=h(y)-h(x)$, $t=p/g_1$ and $r=1+1/t$. Then $t\ge1$ and
+\begin{align}
+  d&\ge k-pt\,r^k &&(k\ge1),\label{eq:first}\\
+  d&\ge k-pt\,r^k+\tfrac12\bigl(1-p\,r^{k-2}(1+2/t)\bigr) &&(k\ge2).\label{eq:second}
+\end{align}
+Both inequalities are strict if $t>1$.
+\end{lemma}
+
+For $p\le\frac13$ the right sides, each one in a certain range of $t$, are the means of the \emph{packed sequences} of Kahn and Saks, see
+\cite[(2.9) and (2.10)]{BFT} with $B=p$ and $\varepsilon=1/t$. That they are lower bounds for every $p$ is \cite[Lemma 9]{He}, and we
+repeat the proof.
+
+\begin{proof}
+Let $u=g_1$, and for $i\ge1$ let $S_i=\Pro(D\le-i)$. So $p=S_1\ge g_{-1}=u$ and $t\ge1$. By Lemma~\ref{lem:KS}(c) the quotients
+$g_{-j-1}/g_{-j}$, read as $0$ if $g_{-j}=0$, do not increase with $j\ge1$. Hence
+\[
+  \frac{S_i}{g_{-i}}=1+\sum_{m\ge1}\ \prod_{j=i}^{i+m-1}\frac{g_{-j-1}}{g_{-j}}
+\]
+does not increase with $i$, as long as $g_{-i}>0$. It equals $t$ for $i=1$, so $g_{-i}\ge S_i/t$ and $S_{i+1}=S_i-g_{-i}\le(1-1/t)S_i$ for all
+$i\ge1$. This gives $S_i\le p(1-1/t)^{i-1}$ and $\sum_{i\ge1}S_i\le pt$. If $t>1$, then the last inequality is strict, because $S_i=0$ for large
+$i$. For $i=2$ we get $g_{-2}\ge S_2/t=(p-u)/t=u(1-1/t)$.
+
+Now $g_2\le2u-g_{-2}\le ur$ by Lemma~\ref{lem:KS}(b), and so $g_i\le ur^{i-1}$ for $i\ge1$ by Lemma~\ref{lem:KS}(c). Since $r-1=1/t$ and
+$ut=p$, we have for $j\ge0$
+\begin{equation}\label{eq:cdf}
+  \Pro(D\le j)\le p+u\,\frac{r^j-1}{r-1}=p\,r^j.
+\end{equation}
+The number $D$ is an integer, so
+\[
+  \EE\max(k-D,0)=\sum_{j\le k-1}\Pro(D\le j)\le\sum_{i\ge1}S_i+\sum_{j=0}^{k-1}pr^j\le pt+pt(r^k-1)=pt\,r^k.
+\]
+Let $X=\EE\max(D-k,0)$. Then $d=k-\EE\max(k-D,0)+X\ge k-pt\,r^k+X$, and $X\ge0$ gives \eqref{eq:first}. For $k\ge2$ we have
+$X\ge g_{k+1}+2\Pro(D\ge k+2)$ and therefore $\Pro(D>k)+g_{k+1}\le2X$. With Lemma~\ref{lem:four} and \eqref{eq:cdf} we obtain
+\[
+  1=\Pro(D\le k-1)+g_k+\Pro(D>k)\le pr^{k-1}+g_{k-1}+g_{k+1}+\Pro(D>k)\le pr^{k-1}+ur^{k-2}+2X.
+\]
+Since $u=p/t$, the first two terms on the right have the sum $pr^{k-2}(1+2/t)$. This gives a lower bound for $X$ and with it \eqref{eq:second}.
+\end{proof}
+
+\section{Differences up to 0.495}\label{sec:lower}
+
+We prove Theorem~\ref{thm:main}(i). Let $p(y,x)\le1/e$. We have to show that $d=h(y)-h(x)$ is larger than $0.495$. The right sides of
+\eqref{eq:first} and \eqref{eq:second} decrease when $p$ grows and $t$ is fixed. So with $r=1+1/t$ and
+\[
+  L_k(t)=k-\frac te\,r^k,\qquad M_k(t)=L_k(t)+\frac12\Bigl(1-\frac{r^{k-2}}e\Bigl(1+\frac2t\Bigr)\Bigr)
+\]
+we have $d\ge L_k(t)$ and $d\ge M_k(t)$ for all $k\ge2$ and $t=p(y,x)/g_1\ge1$, with strict inequalities if $t>1$. For $t=1$ we get
+$d\ge L_2(1)=2-4/e=0.528\dots$ It remains to show that for every $t>1$ one of the numbers $L_k(t)$ and $M_k(t)$, $k\ge2$, is at least $0.495$.
+As in \cite[Section 10]{He} we use concavity between the points where two of these functions cross.
+
+\medskip
+\emph{Concavity.} The functions $L_k$ and $M_k$ are concave for $t>0$, since
+$t\,r^k=t+k+\sum_{j=2}^k\binom kj t^{1-j}$ is convex, and $r^{k-2}(1+2/t)$ is a polynomial in $1/t$ with positive coefficients.
+
+\medskip
+\emph{Crossing points.} Let $s=1/(t+1)$, so $0<s\le\frac12$ for $t\ge1$, and let $\ell(s)=-\log(1-s)=\log r$. Then $t=(1-s)/s$, $1/r=1-s$ and
+$1+2/t=(1+s)/(1-s)$. With $q_k=r^k/e$ this gives
+\[
+  L_k=k-\frac{1-s}s\,q_k,\qquad M_k=L_k+\frac12\bigl(1-(1-s^2)q_k\bigr),\qquad L_{k+1}=L_k+1-q_k.
+\]
+So $L_k=M_k$ exactly if $q_k=1/(1-s^2)$, and $M_k=L_{k+1}$ exactly if $q_k=1/(1+s^2)$. Since $\log q_k=k\,\ell(s)-1$, these conditions
+mean $k=\alpha(s)$ and $k=\beta(s)$, respectively, where
+\[
+  \alpha(s)=\frac{1-\log(1-s^2)}{\ell(s)},\qquad\beta(s)=\frac{1-\log(1+s^2)}{\ell(s)},
+\]
+and the common values at such points are
+\[
+  E_1(s)=\alpha(s)-\frac1{s(1+s)}\qquad\text{and}\qquad E_2(s)=\beta(s)+1-\frac1{s(1+s^2)}.
+\]
+
+Both $\alpha$ and $\beta$ are strictly decreasing on $(0,\frac12]$ and tend to infinity for $s\to0$. For $\beta$ this is clear. The derivative of
+$\alpha$ has the sign of $\frac{2s}{1+s}\ell(s)-(1-\log(1-s^2))$, which is at most $\frac23\log2-1<0$. We have $\alpha(\frac12)=1.857\dots$ and
+$\beta(\frac12)=1.120\dots$, so both are smaller than $2$. Finally $0<\alpha-\beta<1$, because $\log\frac{1+v}{1-v}\le\frac{2v}{1-v^2}\le\frac{32}{15}v$ for
+$v=s^2\le\frac14$ and $\ell(s)\ge s+\frac{s^2}2$ give
+\[
+  \alpha(s)-\beta(s)\le\frac{32}{15}\cdot\frac s{1+s/2}\le\frac{64}{75}.
+\]
+Hence for each $k\ge2$ there is exactly one $s_k$ with $\alpha(s_k)=k$ and exactly one $s_k'$ with $\beta(s_k')=k$, and
+$\frac12>s_2>s_2'>s_3>s_3'>\cdots$ with limit $0$. The corresponding values $t_k$ and $t_k'$ of $t=(1-s)/s$ satisfy $1<t_2<t_2'<t_3<t_3'<\cdots$ and
+tend to infinity.
+
+\medskip
+\emph{Conclusion.} On $[1,t_2]$ we use $L_2$, on $[t_k,t_k']$ we use $M_k$, and on $[t_k',t_{k+1}]$ we use $L_{k+1}$, for all $k\ge2$. By
+concavity each of these functions is on its interval at least the smaller one of its two values at the ends. These end values are $L_2(1)=2-4/e$, values
+of $E_1$ and values of $E_2$. So Theorem~\ref{thm:main}(i) follows from the next lemma.
+
+\begin{lemma}\label{lem:E}
+$E_1(s)\ge0.495$ and $E_2(s)\ge0.495$ for $0<s\le\frac12$.
+\end{lemma}
+
+\begin{proof}
+We have
+\[
+  \frac s{\ell(s)}=\int_0^1(1-s)^x\,dx=1-\sum_{n\ge1}c_ns^n,\qquad c_n=\int_0^1\frac{x(1-x)(2-x)\cdots(n-1-x)}{n!}\,dx>0.
+\]
+The numbers $c_n$ decrease, because $0\le(n-x)/(n+1)<1$, and $c_1=\frac12$, $c_2=\frac1{12}$, $c_3=\frac1{24}$, $c_4=\frac{19}{720}$. For $s\le\frac12$ we have
+$\sum_{n\ge4}c_ns^n\le2c_4s^4$, and therefore
+\[
+  \frac1{\ell(s)}\ge\frac1s-\mu(s)>0,\qquad\mu(s)=\frac12+\frac s{12}+\frac{s^2}{24}+\frac{19s^3}{360}.
+\]
+
+For $E_1$ we use $-\log(1-v)\ge v+\frac{v^2}2$ with $v=s^2$, the identity $\frac1{s(1+s)}=\frac1s-\frac1{1+s}$, and
+$\frac1{1+s}\ge1-s+s^2-s^3+s^4-s^5$. This gives
+\begin{align*}
+  E_1(s)&\ge\Bigl(1+s^2+\frac{s^4}2\Bigr)\Bigl(\frac1s-\mu(s)\Bigr)-\frac1s+\frac1{1+s}\\
+  &\ge1+s^2-\frac{s^3}2+s^4-s^5-\Bigl(1+s^2+\frac{s^4}2\Bigr)\mu(s)=\frac12-\frac s{12}+s^2Q(s),\\
+  Q(s)&=\frac{11}{24}-\frac{229}{360}s+\frac{17}{24}s^2-\frac{197}{180}s^3-\frac{s^4}{48}-\frac{19}{720}s^5.
+\end{align*}
+For $E_2$ we use $\log(1+v)\le v-\frac{v^2}2+\frac{v^3}3$, the identity $\frac1{s(1+s^2)}=\frac1s-\frac s{1+s^2}$, and
+$\frac s{1+s^2}\ge s-s^3+s^5-s^7$. This gives
+\begin{align*}
+  E_2(s)&\ge1+\Bigl(1-s^2+\frac{s^4}2-\frac{s^6}3\Bigr)\Bigl(\frac1s-\mu(s)\Bigr)-\frac1s+\frac s{1+s^2}\\
+  &\ge1-\frac{s^3}2+\frac{2s^5}3-s^7-\Bigl(1-s^2+\frac{s^4}2\Bigr)\mu(s)=\frac12-\frac s{12}+s^2R(s),\\
+  R(s)&=\frac{11}{24}-\frac{169}{360}s-\frac5{24}s^2+\frac{61}{90}s^3-\frac{s^4}{48}-\frac{739}{720}s^5.
+\end{align*}
+Both polynomials decrease on $[0,\frac12]$, since $Q'\le-\frac{229}{360}+\frac{17}{12}s-\frac{197}{60}s^2\le-0.63+0.16<0$ and
+$R'\le-\frac{169}{360}+s\bigl(\frac{61}{30}s-\frac5{12}\bigr)\le-0.46+0.3<0$.
+
+It is enough to show that $Q(s)\ge C(s)$ and $R(s)\ge C(s)$ for
+\[
+  C(s)=\frac1{12s}-\frac1{200s^2},
+\]
+because then $\frac12-\frac s{12}+s^2Q(s)\ge\frac12-\frac1{200}$, and the same holds for $R$. The function $C$ increases up to $s=0.12$, where it has the
+value $\frac{25}{72}=0.3472\dots$, and decreases afterwards, with $C(0.2)=0.2916\dots$, $C(0.3)=0.2222\dots$ and $C(0.4)=0.1770\dots$ On the other
+hand,
+\begin{align*}
+  &Q(0.2)>0.350,\quad Q(0.3)>0.301,\quad Q(0.4)>0.246,\quad Q(0.5)>0.178,\\
+  &R(0.2)>0.361,\quad R(0.3)>0.314,\quad R(0.5)>0.2228.
+\end{align*}
+Since $Q$ and $R$ decrease, $Q\ge C$ holds on each of the intervals $(0,0.2]$, $[0.2,0.3]$, $[0.3,0.4]$, $[0.4,0.5]$, and $R\ge C$ holds on each of the
+intervals $(0,0.2]$, $[0.2,0.3]$, $[0.3,0.5]$.
+\end{proof}
+
+\section{Two chains}\label{sec:chains}
+
+Let $P$ be the disjoint union of the chains $x_1<\dots<x_a$ and $y_1<\dots<y_b$. Its linear extensions correspond to the words with $a$ letters $X$
+and $b$ letters $Y$, and all these words are equally likely. Let $x=x_1$ and $y=y_m$ with $1\le m\le b$. The $a$ letters $X$ divide the letters $Y$ into
+$a+1$ blocks, some of which may be empty. By symmetry each block has the mean size $b/(a+1)$. So
+$h(x)=1+b/(a+1)$, and in the same way $h(y)=m+ma/(b+1)$. The element $y$ comes before $x$ exactly if the first $m$ letters are $Y$. This gives
+\begin{equation}\label{eq:chains}
+  h(y)-h(x)=(a+b+1)\Bigl(\frac m{b+1}-\frac1{a+1}\Bigr),\qquad p(y,x)=\prod_{i=0}^{m-1}\frac{b-i}{a+b-i}.
+\end{equation}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=0.33cm,every node/.style={font=\footnotesize}]
+\draw (0,2.75)--(0,8.25);
+\foreach \y in {2.75,5.5,8.25} \fill (0,\y) circle (2pt);
+\draw (2.2,1.375)--(2.2,9.625);
+\foreach \y in {1.375,2.75,4.125,5.5,6.875,8.25,9.625} \fill (2.2,\y) circle (2pt);
+\draw[dotted] (-0.9,2.75)--(3.3,2.75);
+\node[left] at (-0.05,3.4) {$x=x_1$};
+\node[right] at (2.25,3.4) {$y=y_2$};
+\node[left] at (-0.05,8.25) {$x_3$};
+\node[right] at (2.25,9.625) {$y_7$};
+\node[right] at (2.25,1.375) {$y_1$};
+\draw[->] (5,0.8)--(5,10.4) node[right] {average height};
+\foreach \y in {2.75,5.5,8.25} \draw (4.93,\y)--(5.07,\y) node[right] {$\y$};
+\end{tikzpicture}
+\caption{Two chains with $a=3$ and $b=7$ elements, drawn at their average heights. Here $m=2$ and $b+1=m(a+1)$, so $x$ and $y$ have
+the same average height, and $p(y,x)=\frac7{10}\cdot\frac69=\frac7{15}$. For large $m$ and much larger $a$ the probability comes close to $1/e$.}
+\label{fig:chains}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(ii)]
+Let $m\ge1$ and $b+1=m(a+1)$. Then $h(y)=h(x)$. For fixed $m$ and $a\to\infty$ the probability $p(y,x)$ tends to $(m/(m+1))^m=(1+1/m)^{-m}$, and
+for $m\to\infty$ this decreases to $1/e$. Hence $G(0)\le1/e$. As $G$ does not increase, $G(h)\le1/e$ for all $h\ge0$. By part (i) we have
+$G(h)\ge1/e$ for $h\le0.495$, and no pair with $h(y)-h(x)\le0.495$ has $p(y,x)=1/e$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(iii)]
+Let $h>\frac12$. Choose a rational number $c$ with $\frac12<c<h$, an integer $m>c$, and put $\rho=m-c$. Let $a+1$ be a multiple of the denominator of $c$, and
+$b+1=\rho(a+1)$. For large $a$ we have $m\le b$. Since $a+b+1<(1+\rho)(a+1)$, \eqref{eq:chains} gives
+\[
+  h(y)-h(x)=\frac{a+b+1}{a+1}\Bigl(\frac m\rho-1\Bigr)<(1+\rho)\frac c\rho=c\Bigl(1+\frac1\rho\Bigr),
+\]
+which is at most $h$ if $m$ is large. For $a\to\infty$ the probability $p(y,x)$ tends to $(1+1/\rho)^{-m}$, and
+\[
+  m\log\Bigl(1+\frac1\rho\Bigr)>(\rho+c)\Bigl(\frac1\rho-\frac1{2\rho^2}\Bigr)=1+\frac1\rho\Bigl(c-\frac12-\frac c{2\rho}\Bigr)>1
+\]
+as soon as $\rho>c/(2c-1)$. So we can first choose $m$ and then $a$ such that $h(y)-h(x)\le h$ and $p(y,x)<1/e$.
+\end{proof}
+
+For example, $a=799$, $b=23579$ and $m=30$ give $h(y)-h(x)=0.5427\dots$ and $p(y,x)=0.36775\dots$ The orders in the proof of (ii) are simpler than
+those in \cite[Example 11.2]{AK}, but that example gives more: arbitrarily many elements of equal average height in one partial order, such that $1/e$ is
+almost attained for every two of them.
+
+\section{Remarks and an open question}
+
+\subsection{A shorter argument for a smaller range}
+
+Without Lemma~\ref{lem:four} one still gets $p(y,x)>1/e$ for $h(y)-h(x)\le2-1/(\sqrt e-1)=0.4585\dots$ Let $\tau_k=1/(e^{1/k}-1)$, so $(1+1/\tau_k)^k=e$. Then
+$L_k(\tau_k)=L_{k+1}(\tau_k)=k-\tau_k$. This number increases with $k$, because $\frac1z-\frac1{e^z-1}$ has the derivative
+$-\frac1{z^2}+\frac1{(2\sinh(z/2))^2}<0$ for $z>0$. Since $\tau_1<1<\tau_2$ and $L_2(1)>2-\tau_2$, the concavity of the functions $L_k$ shows that for each
+$t\ge1$ one of them is at least $2-\tau_2$. This is the best that Lemma~\ref{lem:KS} alone can give. With $u=1/(e\tau_2)$ the numbers $g_{-i}=u(1-1/\tau_2)^{i-1}$ for $i\ge1$,
+$g_1=u$ and $g_2=u(1+1/\tau_2)$ satisfy all its conditions. Their sum is $1$, the part with negative index has the sum $1/e$, and the mean is $2-\tau_2$.
+
+\subsection{The limit of the method}
+
+The smallest value of $\max\{L_k(t),M_k(t):k\ge2\}$ for $t\ge1$ is $0.49566\dots$, near $t=8.41$ (computed numerically). For each $t$ this maximum is the mean of a
+sequence that is built like the packed sequences in \cite{BFT}, with $p=1/e$, and for which all steps in the proof of Lemma~\ref{lem:bounds} are equalities. The sequence satisfies all
+inequalities in Lemmas~\ref{lem:KS} and~\ref{lem:four}, so these alone do not give more than $0.49567$ in Theorem~\ref{thm:main}(i).
+
+\subsection{Two long chains}
+
+In the limit of long chains the pairs of Section~\ref{sec:chains} do not show more than part (iii). Let $m$ be fixed and $a\to\infty$ with $b/a\to\rho>0$. Then $h(y)-h(x)$ tends to $(1+1/\rho)(m-\rho)$ and
+$p(y,x)$ to $(1+1/\rho)^{-m}$. If the first limit is at most $\frac12$, then with $v=1/\rho$ we have $m\le(2+3v)/(2v(1+v))$, and
+\[
+  m\log(1+v)\le\frac{2+3v}{2v(1+v)}\log(1+v)<1,
+\]
+because $\frac{2v(1+v)}{2+3v}-\log(1+v)$ vanishes at $v=0$ and has the derivative $\frac{5v^2+6v^3}{(1+v)(2+3v)^2}>0$. So the second limit is larger than $1/e$. This suggests the
+following question.
+
+\begin{question}
+Is $G(h)=1/e$ for all $h$ with $0\le h\le\frac12$?
+\end{question}
+
+Theorem~\ref{thm:main} leaves only the values $0.495<h\le\frac12$ open. Between $\frac12$ and $0.527$ and for $h>\frac75$ the function $G$ is not known either.
+
+\subsection{Programs}
+
+The proofs do not use a computer. Two Python programs without shared code in the ancillary files test them. The program \file{verify.py} goes through all partial orders with at most $6$
+elements and tests the lemmas of Section 2 and Theorem~\ref{thm:main}(i) for all pairs with exact fractions, and \file{second\_check.py} does this for random partial orders with $7$ and $8$ elements. They also test the
+polynomials and numbers in the proof of Lemma~\ref{lem:E}, the functions $L_k$ and $M_k$, the formulas \eqref{eq:chains} and the examples.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+
+\bibitem{AK}
+M. Aires and J. Kahn, Balancing extensions in posets of large width, preprint, 2025,
+\href{https://arxiv.org/abs/2509.11549}{arXiv:2509.11549}.
+
+\bibitem{BV}
+D. Bertsimas and S. Vempala, Solving convex programs by random walks,
+\href{https://doi.org/10.1145/1008731.1008733}{\emph{J. ACM} \textbf{51} (2004), 540-556}.
+
+\bibitem{Br99}
+G. Brightwell, Balanced pairs in partial orders,
+\href{https://doi.org/10.1016/S0012-365X(98)00311-2}{\emph{Discrete Math.} \textbf{201} (1999), 25-52}.
+
+\bibitem{BFT}
+G. R. Brightwell, S. Felsner, and W. T. Trotter, Balancing pairs and the cross product conjecture,
+\href{https://doi.org/10.1007/BF01110378}{\emph{Order} \textbf{12} (1995), 327-349}.
+
+\bibitem{FT}
+S. Felsner and W. T. Trotter, Balancing pairs in partially ordered sets, in \emph{Combinatorics, Paul Erd\H{o}s is Eighty}, Vol. 1, 1993, 145-157.
+
+\bibitem{Gr}
+B. Gr\"unbaum, Partitions of mass-distributions and of convex bodies by hyperplanes,
+\href{https://doi.org/10.2140/pjm.1960.10.1257}{\emph{Pacific J. Math.} \textbf{10} (1960), 1257-1261}.
+
+\bibitem{He}
+A. Henriksson, Ordinal sums and the equality case of the $1/3$-$2/3$ conjecture, preprint, 2026,
+\href{https://hexagonmath.org/abs/2612.05828v1}{hexagon:2612.05828v1}.
+
+\bibitem{KL}
+J. Kahn and N. Linial, Balancing extensions via Brunn-Minkowski,
+\href{https://doi.org/10.1007/BF01275670}{\emph{Combinatorica} \textbf{11} (1991), 363-368}.
+
+\bibitem{KS}
+J. Kahn and M. Saks, Balancing poset extensions,
+\href{https://doi.org/10.1007/BF00565647}{\emph{Order} \textbf{1} (1984), 113-126}.
+
+\end{thebibliography}
+
+\end{document}

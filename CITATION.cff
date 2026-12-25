@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "The bound 1/e for pairs of equal average height in a partial order persists for height differences up to 0.495"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  In 1999 Brightwell asked how rarely an element y of a partial order can come before an incomparable element x
+  in a random linear extension if the average position of y is at most h larger than that of x. This repository
+  has a paper which proves that the best lower bound is 1/e for all h from 0 to 0.495 and smaller than 1/e for
+  all h larger than 1/2, and two programs that check the inequalities, numbers and examples of the paper. Not
+  peer reviewed. The programs are under the MIT License. The paper and the text are under the Creative Commons
+  Attribution 4.0 International License (CC BY 4.0).
+keywords:
+  - linear extension
+  - poset
+  - average height
+  - balanced pair
+  - Kahn-Saks inequality
