@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.07614](https://hexagonmath.org/2612.07614).
 
 Put a list of tasks into a random order that obeys some rules. If the rules leave the order of two tasks open and both
 have the same average position, then each of them comes first with a chance of more than 1/e, which is about 36.8
